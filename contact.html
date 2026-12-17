@@ -221,10 +221,12 @@ nav a.active {
   border: 1px solid var(--line);
 }
 
-.map-container iframe {
+.map-container img {
   width: 100%;
   height: 100%;
-  border: 0;
+  object-fit: contain;
+  display: block;
+  background: #f7f9f8;
 }
   </style>
 </head>
@@ -281,15 +283,10 @@ nav a.active {
   <p>Tel. 033-250-8573</p>
 
   <div class="map-container">
-    <iframe
-      src="<iframe src="https://maps.google.com/maps?q=강원대학교%20자연과학대학%202호관&t=&z=17&ie=UTF8&iwloc=&output=embed"
-      width="100%"
-      height="300"
-      style="border:0;"
-      allowfullscreen=""
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
+      <img
+    src="images/uploads/kangwon-map.webb.png"
+    alt="강원대학교 자연과학대학 위치 지도">
+</div>
   </div>
 </div>
     </div>
