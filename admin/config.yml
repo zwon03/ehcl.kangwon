@@ -34,7 +34,13 @@ collections:
       - { label: "이메일", name: "position", widget: "string", required: false }
       - { label: "연구 분야", name: "research", widget: "string", required: false }
       - { label: "사진", name: "photo", widget: "image", required: false }
-
+      - label: "Education"
+        name: "education"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "연도", name: "year", widget: "string", required: false }
+          - { label: "학력 내용", name: "description", widget: "string" }
       - label: "경력(Career)"
         name: "career"
         widget: "list"
