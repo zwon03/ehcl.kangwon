@@ -424,11 +424,34 @@
       letter-spacing: .1em;
     }
 
-    .professor-info h3 {
-      color: var(--navy);
-      font-size: 1.6rem;
-      margin: 8px 0 16px;
-    }
+   .professor-info h3 {
+  color: var(--navy);
+  font-size: 1.6rem;
+  margin: 8px 0 5px;
+}
+
+.professor-info .role {
+  margin-bottom: 0;
+  line-height: 1.65;
+}
+
+.professor-info .research-info {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.professor-info .body-info {
+  margin-top: 16px;
+  white-space: normal;
+}
+
+.professor-info .body-info p {
+  margin: 0 0 10px;
+}
+
+.professor-info .body-info ul {
+  margin: 5px 0 12px;
+}
 
     .professor-info p,
     .professor-info li {
@@ -980,7 +1003,52 @@
       "'": '&#39;'
     }[char]));
   }
+  // Markdown 변환
+  function renderMarkdown(value) {
+    if (!value) return '';
 
+    const lines = String(value).replace(/\r/g, '').split('\n');
+    let html = '';
+    let inList = false;
+
+    function inlineMarkdown(text) {
+      return escapeHTML(text)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em>$1</em>');
+    }
+
+    lines.forEach(line => {
+      const trimmed = line.trim();
+
+      if (!trimmed) {
+        if (inList) {
+          html += '</ul>';
+          inList = false;
+        }
+        return;
+      }
+
+      if (/^[-*]\s+/.test(trimmed)) {
+        if (!inList) {
+          html += '<ul>';
+          inList = true;
+        }
+
+        html += `<li>${inlineMarkdown(trimmed.replace(/^[-*]\s+/, ''))}</li>`;
+      } else {
+        if (inList) {
+          html += '</ul>';
+          inList = false;
+        }
+
+        html += `<p>${inlineMarkdown(trimmed)}</p>`;
+      }
+    });
+
+    if (inList) html += '</ul>';
+
+    return html;
+  }
   // 날짜 표시
   function formatDate(value) {
     if (!value) return '날짜 미등록';
@@ -1035,57 +1103,86 @@
   }
 
   // 교수님 표시
-  function renderProfessor(people) {
-    const container = document.getElementById('professorList');
+ // 교수님 표시
+function renderProfessor(people) {
+  const container = document.getElementById('professorList');
 
-    const professor = people.find(person =>
-      person.category === 'professor'
-    );
+  const professor = people.find(person =>
+    person.category === 'professor'
+  );
 
-    if (!professor) {
-      container.innerHTML = '<p>교수님 정보를 찾을 수 없습니다.</p>';
-      return;
-    }
+  if (!professor) {
+    container.innerHTML = '<p>교수님 정보를 찾을 수 없습니다.</p>';
+    return;
+  }
 
-    container.innerHTML = `
-      <article class="professor-profile">
+  const educations = Array.isArray(professor.education)
+    ? professor.education : [];
 
-        ${professor.photo ? `
-          <img
-            class="professor-photo"
-            src="${escapeHTML(professor.photo)}"
-            alt="${escapeHTML(professor.title || '교수님')}"
-          >
+  const careers = Array.isArray(professor.career)
+    ? professor.career : [];
+
+  container.innerHTML = `
+    <article class="professor-profile">
+
+      ${professor.photo ? `
+        <img
+          class="professor-photo"
+          src="${escapeHTML(professor.photo)}"
+          alt="${escapeHTML(professor.title || '교수님')}"
+        >
+      ` : ''}
+
+      <div class="professor-info">
+
+        <h3>${escapeHTML(professor.title || '')}</h3>
+
+        ${professor.position ? `
+          <div class="role">
+            ${escapeHTML(professor.position)}
+          </div>
         ` : ''}
 
-        <div class="professor-info">
+        ${professor.research ? `
+          <p class="research-info">
+            ${escapeHTML(professor.research)}
+          </p>
+        ` : ''}
 
-          <div class="role">
-            ${escapeHTML(professor.position || 'PROFESSOR')}
+        ${professor.body ? `
+          <div class="body-info">
+            ${renderMarkdown(professor.body)}
           </div>
+        ` : ''}
 
-          <h3>${escapeHTML(professor.title || '')}</h3>
+        ${educations.length ? `
+          <h4>Education</h4>
+          <ul>
+            ${educations.map(item => `
+              <li>
+                <strong>${escapeHTML(item.year || '')}</strong>
+                ${escapeHTML(item.description || '')}
+              </li>
+            `).join('')}
+          </ul>
+        ` : ''}
 
-          ${professor.body ? `
-            <p>${escapeHTML(professor.body).replace(/\n/g, '<br>')}</p>
-          ` : ''}
+        ${careers.length ? `
+          <h4>Career</h4>
+          <ul>
+            ${careers.map(item => `
+              <li>
+                <strong>${escapeHTML(item.year || '')}</strong>
+                ${escapeHTML(item.description || '')}
+              </li>
+            `).join('')}
+          </ul>
+        ` : ''}
 
-          ${professor.career && professor.career.length ? `
-            <h4>Career</h4>
-            <ul>
-              ${professor.career.map(item => `
-                <li>
-                  <strong>${escapeHTML(item.year || '')}</strong>
-                  ${escapeHTML(item.description || '')}
-                </li>
-              `).join('')}
-            </ul>
-          ` : ''}
-
-        </div>
-      </article>
-    `;
-  }
+      </div>
+    </article>
+  `;
+}
 
   // 최신 논문 3개 표시
   function renderPublications(publications) {
