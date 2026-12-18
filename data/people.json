@@ -1,12 +1,5 @@
 [
   {
-    "title": "ㅇㅇㅇㅇ",
-    "category": "phd",
-    "position": "ㅇㅇㅇㅇ",
-    "research": "ㅇㅇㅇㅇ",
-    "body": "ㅇㅇㅇㅇ"
-  },
-  {
     "title": "밈 타바사움 초우두리",
     "category": "masters",
     "position": "tabassummimas@gmail.com ",
@@ -45,22 +38,5 @@
       }
     ],
     "body": "ㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇ\n\nㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇ\n\nㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇ"
-  },
-  {
-    "title": "학생2",
-    "category": "masters",
-    "position": "ㅇㅇㅇㅇ",
-    "research": "ㅇㅇㅇㅇ",
-    "photo": "/ehcl.kangwon/images/uploads/학생2.png",
-    "body": ""
-  },
-  {
-    "title": "학생1",
-    "category": "undergraduate",
-    "position": "aaaa@aaaa",
-    "research": "소개나 하고싶은말, 연구하고있는 분야 등 적고싶은거",
-    "photo": "/ehcl.kangwon/images/uploads/학생1.png",
-    "career": [],
-    "body": ""
   }
 ]
