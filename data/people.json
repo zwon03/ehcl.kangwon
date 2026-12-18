@@ -34,8 +34,9 @@
     "title": "학생1",
     "category": "undergraduate",
     "position": "aaaa@aaaa",
-    "research": "",
+    "research": "소개나 하고싶은말, 연구하고있는 분야 등 적고싶은거",
     "photo": "/ehcl.kangwon/images/uploads/학생1.png",
-    "body": "관리자 페이지 저장 테스트입니다."
+    "career": [],
+    "body": "여기는 선택사항"
   }
 ]
