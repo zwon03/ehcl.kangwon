@@ -31,7 +31,7 @@ collections:
           - { label: "학부생", value: "undergraduate" }
           - { label: "졸업생", value: "alumni" }
 
-      - { label: "직위 또는 학위 과정", name: "position", widget: "string", required: false }
+      - { label: "이메일", name: "position", widget: "string", required: false }
       - { label: "연구 분야", name: "research", widget: "string", required: false }
       - { label: "사진", name: "photo", widget: "image", required: false }
 
