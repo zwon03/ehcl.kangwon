@@ -268,9 +268,14 @@ nav a.active {
 }
 
 .professor-info .person-position {
-  margin-bottom: 14px;
+  margin: 0;
+  line-height: 1.65;
 }
 
+.professor-info .student-research {
+  margin: 0;
+  line-height: 1.65;
+}
 .professor-info .person-body {
   line-height: 1.85;
 }
@@ -606,6 +611,7 @@ const escapeHTML = value =>
 
 const professorProfile = document.getElementById('professorProfile');
 const careerList = document.getElementById('careerList');
+  const educationList = document.getElementById('educationList');
 const studentList = document.getElementById('studentList');
 
 let allPeople = [];
@@ -621,12 +627,59 @@ function photoHTML(person, className) {
 
   return `<div class="${className}-placeholder">EHCL</div>`;
 }
+// 마크다운을 HTML로 변환
+function renderMarkdown(value) {
+  if (!value) return '';
 
+  const lines = String(value).replace(/\r/g, '').split('\n');
+  let html = '';
+  let inList = false;
+
+  function inlineMarkdown(text) {
+    return escapeHTML(text)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>');
+  }
+
+  lines.forEach(line => {
+    const trimmed = line.trim();
+
+    if (!trimmed) {
+      if (inList) {
+        html += '</ul>';
+        inList = false;
+      }
+      return;
+    }
+
+    if (/^[-*]\s+/.test(trimmed)) {
+      if (!inList) {
+        html += '<ul>';
+        inList = true;
+      }
+
+      html += `<li>${inlineMarkdown(trimmed.replace(/^[-*]\s+/, ''))}</li>`;
+    } else {
+      if (inList) {
+        html += '</ul>';
+        inList = false;
+      }
+
+      html += `<p>${inlineMarkdown(trimmed)}</p>`;
+    }
+  });
+
+  if (inList) html += '</ul>';
+
+  return html;
+}
+// 교수님 프로필 표시
 // 교수님 프로필 표시
 function renderProfessor(person) {
   if (!person) {
     professorProfile.innerHTML =
       '<p class="empty-message">등록된 교수님 정보가 없습니다.</p>';
+    educationList.innerHTML = '';
     careerList.innerHTML = '';
     return;
   }
@@ -634,29 +687,49 @@ function renderProfessor(person) {
   professorProfile.innerHTML = `
     <div class="professor-profile">
       ${photoHTML(person, 'professor-photo')}
+
       <div class="professor-info">
         <h3>${escapeHTML(person.title)}</h3>
+
         ${person.position ? `
           <div class="person-position">
             ${escapeHTML(person.position)}
           </div>` : ''}
+
         ${person.research ? `
-          <p class="student-research">
+          <div class="student-research">
             ${escapeHTML(person.research)}
-          </p>` : ''}
+          </div>` : ''}
+
         ${person.body ? `
           <div class="person-body">
-            ${escapeHTML(person.body)}
+            ${renderMarkdown(person.body)}
           </div>` : ''}
       </div>
     </div>
   `;
 
-  const careers = Array.isArray(person.career) ? person.career : [];
+  // Education 표시
+  const educations = Array.isArray(person.education)
+    ? person.education : [];
+
+  educationList.innerHTML = educations.length
+    ? educations.map(item => `
+        <div class="career-item">
+          <span class="career-year">
+            ${escapeHTML(item.year || '')}
+          </span>
+          <span>${escapeHTML(item.description || '')}</span>
+        </div>
+      `).join('')
+    : '<p class="publication-meta">등록된 학력이 없습니다.</p>';
+
+  // Career 표시
+  const careers = Array.isArray(person.career)
+    ? person.career : [];
 
   careerList.innerHTML = careers.length
     ? careers.map(item => {
-        // 관리자 페이지에서 입력한 경력의 연도와 내용을 표시합니다.
         const year = typeof item === 'object' ? item.year : '';
         const description = typeof item === 'object'
           ? (item.description || item.title || '')
