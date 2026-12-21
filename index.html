@@ -75,15 +75,14 @@
 }
 
 .mark {
-  width: 100px;
-  height: 62px;
+  width: 76px;
+  height: 66px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   overflow: hidden;
   background: transparent;
-  border-radius: 0;
 }
 
 .mark img {
@@ -92,7 +91,7 @@
   object-fit: contain;
   display: block;
 }
-
+    
 .brand-text {
   display: flex;
   flex-direction: column;
@@ -101,10 +100,11 @@
 
 .brand-line {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
   gap: 5px;
 }
+
 
 .brand strong {
   display: inline;
@@ -115,9 +115,10 @@
 
 .brand-korean {
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--navy);
 }
+
 
 .brand small {
   display: block;
@@ -732,19 +733,21 @@
 
 <header>
   <div class="wrap nav">
-  <a class="brand" href="index.html" aria-label="EHCL 홈">
-  <span class="mark">
-        <img src="kangwon-logo.png.png" alt="강원대학교 로고">
-      </span>
+ <a class="brand" href="index.html" aria-label="EHCL 홈">
 
-      <span class="brand-text">
-        <span class="brand-line">
-          <strong>EHCL</strong>
-          <b class="brand-korean">환경보건화학연구실</b>
-        </span>
-        <small>Environmental Health Chemistry Laboratory</small>
-      </span>
-    </a>
+  <span class="mark">
+    <img src="images/uploads/ehcl_logo.png" alt="EHCL 연구실 로고">
+  </span>
+
+  <span class="brand-text">
+    <span class="brand-line">
+      <b class="brand-korean">환경보건화학연구실</b>
+    </span>
+
+    <small>Environmental Health Chemistry Laboratory</small>
+  </span>
+
+</a>
 
     <button
       class="menu-toggle"
