@@ -303,12 +303,38 @@
     .projects-table td:nth-child(2),
     .projects-table td:nth-child(3) { white-space: nowrap; }
 
-    /* BACK LINK */
-    .back-section {
-      padding: 45px 0;
-      background: var(--white);
-      text-align: center;
-    }
+   
+/* BACK LINK */
+.back-section {
+  padding: 35px 0 45px;
+  background: var(--white);
+  text-align: center;
+}
+
+/* AREA 이동 버튼 */
+.area-links {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.area-links a {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  transition: all .2s;
+}
+
+.area-links a:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
 
     .back-link {
       display: inline-flex;
@@ -556,14 +582,23 @@
   </section>
 
 
-  <!-- BACK TO RESEARCH -->
-  <section class="back-section">
-    <div class="container">
-      <a href="research.html" class="back-link">
-        ← Research 분야 전체 보기
-      </a>
+ 
+<!-- BACK TO RESEARCH -->
+<section class="back-section">
+  <div class="container">
+
+    <div class="area-links">
+      <a href="research-analytical.html">AREA 01</a>
+      <a href="research-biomonitoring.html">AREA 02</a>
     </div>
-  </section>
+
+    <a href="research.html" class="back-link">
+      ← Research 분야 전체 보기
+    </a>
+
+  </div>
+</section>
+
 
 
   <!-- FOOTER -->
