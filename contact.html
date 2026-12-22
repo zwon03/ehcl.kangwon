@@ -230,6 +230,34 @@ nav a.active {
   background: #f7f9f8;
 }
 
+/* 오시는 길 제목 및 연락처 배치 */
+.contact-info-grid {
+  grid-template-columns: 0.65fr 1.35fr;
+  gap: 20px;
+  align-items: center;
+}
+
+/* 주소 및 전화번호 */
+.contact-info-grid .copy p {
+  color: #222;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 5px 0;
+  line-height: 1.6;
+}
+
+/* 지도 이미지 */
+.map-container {
+  max-width: 850px;
+  margin: 35px auto 0;
+}
+
+@media (max-width: 820px) {
+  .contact-info-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
 
   </style>
 </head>
@@ -282,7 +310,7 @@ nav a.active {
     <div class="wrap">
 
       <!-- 오시는 길 제목 및 연락처 -->
-      <div class="grid">
+      <div class="grid contact-info-grid">
         <div>
           <div class="kicker">CONTACT EHCL</div>
           <h2>오시는 길</h2>
