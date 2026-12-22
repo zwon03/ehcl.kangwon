@@ -238,64 +238,11 @@
       place-items: center;
     }
 
-    .orb {
-      width: min(310px, 80vw);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.24);
-      background: radial-gradient(
-        circle at 35% 30%,
-        rgba(170,224,212,.4),
-        rgba(64,137,142,.12) 48%,
-        rgba(255,255,255,.02) 70%
-      );
-      box-shadow:
-        0 0 0 32px rgba(255,255,255,.025),
-        0 0 0 66px rgba(255,255,255,.02);
-      position: relative;
-    }
-
-    .orb:before,
-    .orb:after {
-      content: "";
-      position: absolute;
-      inset: 15%;
-      border: 1px solid rgba(207,239,232,.5);
-      border-radius: 50%;
-      transform: rotate(55deg) scaleX(.48);
-    }
-
-    .orb:after {
-      transform: rotate(-55deg) scaleX(.48);
-    }
-
-    .atom {
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #b5e4d7;
-      box-shadow: 0 0 28px #8ad4c4;
-    }
-
-    .atom.a {
-      top: 18%;
-      left: 48%;
-    }
-
-    .atom.b {
-      right: 12%;
-      top: 52%;
-      width: 11px;
-      height: 11px;
-    }
-
-    .atom.c {
-      left: 18%;
-      bottom: 25%;
-      width: 12px;
-      height: 12px;
-    }
+   .hero-art {
+     width: 100%;
+     max-width: 480px;
+     height: auto;
+   }
 
     /* Sections */
     section {
@@ -617,14 +564,13 @@
         padding-top: 64px;
       }
 
-      .science-art {
-        min-height: 240px;
-      }
+     .science-art {
+       min-height: 240px;
+     }
 
-      .orb {
-        width: 210px;
-      }
-
+     .hero-art {
+       max-width: 330px;
+     }
       section {
         padding: 64px 0;
       }
@@ -799,14 +745,72 @@ Connecting Chemical Science, Environment, and Human Health
         </div>
       </div>
 
-      <div class="science-art" aria-hidden="true">
-        <div class="orb">
-          <i class="atom a"></i>
-          <i class="atom b"></i>
-          <i class="atom c"></i>
-        </div>
-      </div>
-    </div>
+<div class="science-art" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" class="hero-art">
+<style>
+.spin{transform-origin:300px 300px;animation:s 30s linear infinite}
+.float{animation:f 7s ease-in-out infinite}
+.d2{animation-delay:-2.3s}.d3{animation-delay:-4.6s}
+@keyframes s{to{transform:rotate(360deg)}}
+@keyframes f{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.spin,.float{animation:none}}
+</style>
+<defs><radialGradient id="heroGrad" cx="40%" cy="32%" r="70%"><stop offset="0" stop-color="#8fd0c0" stop-opacity=".34"/><stop offset="1" stop-color="#8fd0c0" stop-opacity=".03"/></radialGradient></defs>
+
+<!-- 배경 원 -->
+<circle cx="300" cy="300" r="290" fill="#fff" opacity=".025"/>
+<circle cx="300" cy="300" r="245" fill="#fff" opacity=".03"/>
+<circle cx="300" cy="300" r="203" fill="url(#heroGrad)" stroke="#b9e4d6" stroke-opacity=".4"/>
+
+<!-- 도는 작은 원 -->
+<g class="spin">
+<circle cx="300" cy="300" r="245" fill="none" stroke="#b9e4d6" stroke-opacity=".35" stroke-dasharray="2 10"/>
+<circle cx="545" cy="300" r="8" fill="#b9e4d6"/>
+<circle cx="55" cy="300" r="5" fill="#b9e4d6"/>
+</g>
+
+<!-- 가운데 분자 -->
+<g fill="#b9e4d6" fill-opacity=".08" stroke="#e8fbf5" stroke-width="3" stroke-linejoin="round">
+<polygon points="265.4,280 300,300 300,340 265.4,360 230.7,340 230.7,300"/>
+<polygon points="334.6,280 369.3,300 369.3,340 334.6,360 300,340 300,300"/>
+<polygon points="300,220 334.6,240 334.6,280 300,300 265.4,280 265.4,240"/>
+</g>
+<g fill="none" stroke="#b9e4d6" stroke-width="2" stroke-opacity=".8">
+<circle cx="265.4" cy="320" r="22"/><circle cx="334.6" cy="320" r="22"/><circle cx="300" cy="260" r="22"/>
+</g>
+<g fill="#e8fbf5">
+<circle cx="231" cy="300" r="4.5"/><circle cx="231" cy="340" r="4.5"/><circle cx="265" cy="240" r="4.5"/>
+<circle cx="265" cy="280" r="4.5"/><circle cx="265" cy="360" r="4.5"/><circle cx="300" cy="220" r="4.5"/>
+<circle cx="300" cy="300" r="4.5"/><circle cx="300" cy="340" r="4.5"/><circle cx="335" cy="240" r="4.5"/>
+<circle cx="335" cy="280" r="4.5"/><circle cx="335" cy="360" r="4.5"/><circle cx="369" cy="300" r="4.5"/>
+<circle cx="369" cy="340" r="4.5"/>
+</g>
+
+<!-- 연결선 -->
+<g fill="none" stroke="#b9e4d6" stroke-width="2">
+<path d="M300 192V160M215.1 349L178.8 370M384.9 349L421.2 370" stroke-dasharray="3 6"/>
+<path d="M355 120.2A188 188 0 0 1 483.2 342.3M428.2 437.5A188 188 0 0 1 171.8 437.5M116.8 342.3A188 188 0 0 1 245 120.2" stroke-opacity=".7"/>
+</g>
+
+<!-- 화학 -->
+<g transform="translate(300 112)"><g class="float">
+<circle r="50" fill="#1b4658" stroke="#b9e4d6" stroke-width="2"/><circle r="58" fill="none" stroke="#b9e4d6" stroke-opacity=".25"/>
+<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-9-24H9M-6-24V-8L-22 19Q-24 25-18 25H18Q24 25 22 19L6-8V-24"/><path d="M-14 8Q-7 3 0 8T14 8"/><circle cx="-4" cy="17" r="2.5"/><circle cx="7" cy="15" r="1.8"/></g>
+</g></g>
+
+<!-- 환경 -->
+<g transform="translate(137.2 394)"><g class="float d2">
+<circle r="50" fill="#1b4658" stroke="#b9e4d6" stroke-width="2"/><circle r="58" fill="none" stroke="#b9e4d6" stroke-opacity=".25"/>
+<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 20C-26-10-2-26 24-24C26 4 10 26-20 20Z"/><path d="M-26 26C-12 8 0-2 12-12M-8 6V-8M-8 6H7"/></g>
+</g></g>
+
+<!-- 건강 -->
+<g transform="translate(462.8 394)"><g class="float d3">
+<circle r="50" fill="#1b4658" stroke="#b9e4d6" stroke-width="2"/><circle r="58" fill="none" stroke="#b9e4d6" stroke-opacity=".25"/>
+<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cy="-15" r="10"/><path d="M-22 25V17Q-22 0 0 0T22 17V25"/><path d="M-14 16H-6L-2 9L3 22L7 16H14"/></g>
+</g></g>
+</svg>
+</div>
   </section>
 
   <!-- About -->
